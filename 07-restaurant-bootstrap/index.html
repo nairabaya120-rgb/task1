@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم لا كوزين | La Cuisine</title>
+
+    <!-- Bootstrap 5 (نسخة RTL للعربية) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- المطلوب 1: شريط تنقل متجاوب مع زر القائمة (Hamburger) -->
+    <!-- الأصناف: navbar , navbar-expand-lg , navbar-dark , bg-dark , fixed-top -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#home">مطعم لا كوزين</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#mainNav" aria-controls="mainNav"
+                    aria-expanded="false" aria-label="إظهار القائمة">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#home">الرئيسية</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#menu">قائمة الطعام</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">من نحن</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#reserve">الحجز</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">تواصل معنا</a></li>
+                </ul>
+                <button class="btn btn-success btn-sm ms-lg-3" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                    احجز طاولة
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- المطلوب 2: عرض شرائح متحرك (Hero Carousel) - 3 شرائح -->
+    <!-- الأصناف: carousel slide , carousel-inner , carousel-item , carousel-caption -->
+    <header id="home">
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="الشريحة 1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="الشريحة 2"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="الشريحة 3"></button>
+            </div>
+
+            <div class="carousel-inner">
+                <div class="carousel-item active" data-bs-interval="4000">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80" class="d-block w-100 hero-img" alt="طبق فاخر في مطعم لا كوزين">
+                    <div class="carousel-caption">
+                        <h2 class="fw-bold">مرحبًا بكم في لا كوزين</h2>
+                        <p>تجربة طعام راقية تجمع بين النكهات التقليدية واللمسات العصرية.</p>
+                        <a href="#menu" class="btn btn-success">تصفّح القائمة</a>
+                    </div>
+                </div>
+                <div class="carousel-item" data-bs-interval="4000">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1600&q=80" class="d-block w-100 hero-img" alt="بيتزا إيطالية طازجة">
+                    <div class="carousel-caption">
+                        <h2 class="fw-bold">بيتزا إيطالية أصيلة</h2>
+                        <p>عجينة طازجة تُخبز يوميًا في فرن الحطب.</p>
+                        <a href="#menu" class="btn btn-success">اطلب الآن</a>
+                    </div>
+                </div>
+                <div class="carousel-item" data-bs-interval="4000">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=1600&q=80" class="d-block w-100 hero-img" alt="ستيك مشوي">
+                    <div class="carousel-caption">
+                        <h2 class="fw-bold">مشويات على أصولها</h2>
+                        <p>لحوم فاخرة مشوية بإتقان على يد طهاتنا المحترفين.</p>
+                        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#bookingModal">احجز طاولتك</button>
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">السابق</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">التالي</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- المطلوب 3: قسم قائمة الطعام ببطاقات متجاوبة -->
+        <!-- col-lg-4 col-md-6 col-12 | الأصناف: card , card-img-top , card-body , row g-4 -->
+        <section id="menu" class="py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold section-title">قائمة الطعام</h2>
+                    <p class="text-muted">اكتشف أشهى ما يقدّمه طهاتنا</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="card h-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80" class="card-img-top" alt="سلطة متوسطية">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title fw-bold">سلطة متوسطية</h5>
+                                <p class="card-text text-muted">خضار طازجة، وجبنة فيتا، وزيتون، وطماطم مجففة مع صلصة البلسميك.</p>
+                                <div class="d-flex justify-content-between align-items-center mt-auto">
+                                    <span class="price">$12.99</span>
+                                    <button class="btn btn-outline-success btn-sm">اطلب الآن</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="card h-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=80" class="card-img-top" alt="بيتزا مارغريتا">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title fw-bold">بيتزا مارغريتا</h5>
+                                <p class="card-text text-muted">بيتزا إيطالية كلاسيكية بجبنة الموتزاريلا الطازجة والريحان وصلصة الطماطم الخاصة بنا.</p>
+                                <div class="d-flex justify-content-between align-items-center mt-auto">
+                                    <span class="price">$16.99</span>
+                                    <button class="btn btn-outline-success btn-sm">اطلب الآن</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="card h-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600&q=80" class="card-img-top" alt="ستيك ريب آي مشوي">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title fw-bold">ستيك ريب آي مشوي</h5>
+                                <p class="card-text text-muted">لحم بقري معتّق فاخر، مشوي بإتقان ويُقدَّم مع خضار محمّصة وزبدة الأعشاب.</p>
+                                <div class="d-flex justify-content-between align-items-center mt-auto">
+                                    <span class="price">$34.99</span>
+                                    <button class="btn btn-outline-success btn-sm">اطلب الآن</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="card h-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=600&q=80" class="card-img-top" alt="معكرونة بالكمأة">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title fw-bold">معكرونة بالكمأة (ترافل)</h5>
+                                <p class="card-text text-muted">فيتوتشيني مصنوعة يدويًا بصلصة كريمة الكمأة السوداء ورقائق جبنة البارميزان.</p>
+                                <div class="d-flex justify-content-between align-items-center mt-auto">
+                                    <span class="price">$22.99</span>
+                                    <button class="btn btn-outline-success btn-sm">اطلب الآن</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="card h-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&q=80" class="card-img-top" alt="سلمون محمّر في المقلاة">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title fw-bold">سلمون محمّر في المقلاة</h5>
+                                <p class="card-text text-muted">سلمون أطلسي بصلصة الليمون والشبت، مع الهليون وأرز الكينوا.</p>
+                                <div class="d-flex justify-content-between align-items-center mt-auto">
+                                    <span class="price">$28.99</span>
+                                    <button class="btn btn-outline-success btn-sm">اطلب الآن</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="card h-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600&q=80" class="card-img-top" alt="كيكة الشوكولاتة الذائبة">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title fw-bold">كيكة الشوكولاتة الذائبة (لافا كيك)</h5>
+                                <p class="card-text text-muted">كيكة شوكولاتة غنية بقلب ذائب، تُقدَّم مع آيس كريم الفانيلا.</p>
+                                <div class="d-flex justify-content-between align-items-center mt-auto">
+                                    <span class="price">$10.99</span>
+                                    <button class="btn btn-outline-success btn-sm">اطلب الآن</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- المطلوب 4: قسم "من نحن" - صورة ونص جنبًا إلى جنب (col-md-6) -->
+        <!-- على الجوال يظهران فوق بعضهما تلقائيًا -->
+        <section id="about" class="py-5 bg-light">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-md-6">
+                        <img src="https://images.unsplash.com/photo-1558030006-450675393462?w=800&q=80" class="img-fluid rounded shadow" alt="طبق ستيك مع البطاطا">
+                    </div>
+                    <div class="col-md-6">
+                        <h2 class="fw-bold section-title mb-3">قصتنا</h2>
+                        <p class="text-muted">
+                            تأسّس مطعم لا كوزين عام 2015، ومنذ ذلك الحين يقدّم أطباقًا رائعة تمزج بين النكهات
+                            التقليدية وتقنيات الطهي الحديثة. ويُعدّ رئيس الطهاة لدينا، صاحب الخبرة التي تزيد على
+                            20 عامًا، كل طبق وكأنه عمل فني.
+                        </p>
+                        <p class="text-muted">
+                            نختار فقط أكثر المكوّنات طزاجةً من المزارع المحلية، ونلتزم بممارسات طعام مستدامة.
+                            كل وجبة في مطعم لا كوزين تجربة لا تُنسى.
+                        </p>
+                        <ul class="list-unstyled features">
+                            <li>مكوّنات محلية طازجة</li>
+                            <li>طاهٍ حائز على جوائز</li>
+                            <li>أجواء دافئة ومريحة</li>
+                            <li>تتوفر قاعات خاصة لتناول الطعام</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- المطلوب 5: زر يفتح نافذة منبثقة (Modal) للحجز -->
+        <section id="reserve" class="py-5 text-center">
+            <div class="container">
+                <h2 class="fw-bold section-title">احجز طاولتك</h2>
+                <p class="text-muted mb-4">احجز طاولتك الآن لتجربة طعام لا تُنسى</p>
+                <button type="button" class="btn btn-success btn-lg px-5" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                    احجز طاولة
+                </button>
+                <div id="bookingAlert" class="alert alert-success mt-4 d-none mx-auto" style="max-width: 500px;" role="alert"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- النافذة المنبثقة (Modal) - الأصناف: modal , modal-dialog , form-control , form-label , form-select -->
+    <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="bookingForm" novalidate>
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold" id="bookingModalLabel">حجز طاولة</h5>
+                        <button type="button" class="btn-close ms-0 me-auto" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="bName" class="form-label">الاسم الكامل</label>
+                            <input type="text" class="form-control" id="bName" placeholder="أدخل اسمك" required minlength="3">
+                            <div class="invalid-feedback">الرجاء إدخال الاسم (3 أحرف على الأقل).</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="bPhone" class="form-label">رقم الجوال</label>
+                            <input type="tel" class="form-control" id="bPhone" placeholder="059xxxxxxx" pattern="05[69][0-9]{7}" required dir="ltr">
+                            <div class="invalid-feedback">أدخل رقم جوال صحيح مثل 0591234567.</div>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-6">
+                                <label for="bDate" class="form-label">التاريخ</label>
+                                <input type="date" class="form-control" id="bDate" required>
+                                <div class="invalid-feedback">اختر التاريخ.</div>
+                            </div>
+                            <div class="col-6">
+                                <label for="bTime" class="form-label">الوقت</label>
+                                <input type="time" class="form-control" id="bTime" min="10:00" max="23:00" required>
+                                <div class="invalid-feedback">اختر وقتًا بين 10:00 و 23:00.</div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="bGuests" class="form-label">عدد الأشخاص</label>
+                            <select class="form-select" id="bGuests" required>
+                                <option value="" selected disabled>اختر العدد</option>
+                                <option value="1">شخص واحد</option>
+                                <option value="2">شخصان</option>
+                                <option value="4">3 - 4 أشخاص</option>
+                                <option value="6">5 - 6 أشخاص</option>
+                                <option value="10">أكثر من 6 (قاعة خاصة)</option>
+                            </select>
+                            <div class="invalid-feedback">اختر عدد الأشخاص.</div>
+                        </div>
+                        <div class="mb-2">
+                            <label for="bNotes" class="form-label">ملاحظات (اختياري)</label>
+                            <textarea class="form-control" id="bNotes" rows="2" placeholder="مناسبة خاصة، حساسية من طعام معيّن..."></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                        <button type="submit" class="btn btn-success">تأكيد الحجز</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- المطلوب 6: تذييل (Footer) من 3 أعمدة متجاوبة -->
+    <footer id="contact" class="bg-dark text-light pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 col-12">
+                    <h5 class="text-success fw-bold mb-3">موقعنا</h5>
+                    <p class="mb-1">123 شارع الذوّاقة</p>
+                    <p class="mb-3">مدينة غزة، فلسطين</p>
+                    <p class="mb-1">الهاتف: <span dir="ltr">+970 8 123 4567</span></p>
+                    <p>البريد الإلكتروني: <a href="mailto:info@lacuisine.com" class="link-light">info@lacuisine.com</a></p>
+                </div>
+                <div class="col-lg-4 col-md-6 col-12">
+                    <h5 class="text-success fw-bold mb-3">ساعات العمل</h5>
+                    <p class="mb-1">الإثنين - الجمعة: 11:00 صباحًا - 10:00 مساءً</p>
+                    <p class="mb-1">السبت: 10:00 صباحًا - 11:00 مساءً</p>
+                    <p class="mb-1">الأحد: 10:00 صباحًا - 9:00 مساءً</p>
+                </div>
+                <div class="col-lg-4 col-md-12 col-12">
+                    <h5 class="text-success fw-bold mb-3">تابعنا</h5>
+                    <p>ابقَ على تواصل معنا لتصلك آخر الأخبار والعروض الخاصة</p>
+                    <a href="https://facebook.com" target="_blank" class="btn btn-outline-success btn-sm me-1">فيسبوك</a>
+                    <a href="https://instagram.com" target="_blank" class="btn btn-outline-success btn-sm me-1">إنستغرام</a>
+                    <a href="https://x.com" target="_blank" class="btn btn-outline-success btn-sm">تويتر</a>
+                </div>
+            </div>
+            <hr class="border-secondary mt-4">
+            <p class="text-center small text-secondary mb-0">
+                © 2026 مطعم لا كوزين. جميع الحقوق محفوظة. | جامعة الأقصى - تصميم وإدارة مواقع الإنترنت 1
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

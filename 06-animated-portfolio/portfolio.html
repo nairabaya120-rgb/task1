@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض أعمالي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+
+    <!-- TODO 2: شريط التنقل -->
+    <nav class="navbar">
+        <a href="#home" class="logo">معرض أعمالي</a>
+        <ul class="nav-menu">
+            <li><a href="#home" class="nav-link">الرئيسية</a></li>
+            <li><a href="#skills" class="nav-link">المهارات</a></li>
+            <li><a href="#projects" class="nav-link">المشاريع</a></li>
+            <li><a href="#contact" class="nav-link">تواصل معي</a></li>
+        </ul>
+    </nav>
+
+    <!-- TODO 3: القسم الرئيسي -->
+    <header class="hero" id="home">
+        <p class="hero-greeting">مرحبًا، أنا</p>
+        <h1 class="hero-title">آية دياب النيرب</h1>
+        <h2 class="hero-subtitle">مطوّرة واجهات أمامية (Front-End)</h2>
+        <p class="hero-text">أصمم تجارب ويب جميلة ومتجاوبة ومتحركة باستخدام تقنيات CSS الحديثة.</p>
+        <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">شاهد أعمالي</a>
+            <a href="#contact" class="btn btn-outline">تواصل معي</a>
+        </div>
+    </header>
+
+    <!-- TODO 4: المهارات -->
+    <section class="skills-section" id="skills">
+        <h2 class="section-title">مهاراتي</h2>
+        <p class="section-subtitle">التقنيات والأدوات التي أعمل بها</p>
+        <div class="skills-grid">
+            <div class="skill-card"><h3>HTML5</h3><p>وسوم دلالية وإمكانية الوصول</p></div>
+            <div class="skill-card"><h3>CSS3</h3><p>الحركات، Flexbox، Grid</p></div>
+            <div class="skill-card"><h3>JavaScript</h3><p>ES6+، والتعامل مع DOM</p></div>
+            <div class="skill-card"><h3>Git &amp; GitHub</h3><p>إدارة الإصدارات والعمل الجماعي</p></div>
+            <div class="skill-card"><h3>التصميم المتجاوب</h3><p>البدء بتصميم الهاتف أولًا</p></div>
+            <div class="skill-card"><h3>Bootstrap</h3><p>بناء الواجهات بسرعة</p></div>
+        </div>
+    </section>
+
+    <!-- TODO 5: المشاريع -->
+    <section class="projects-section" id="projects">
+        <h2 class="section-title">مشاريعي</h2>
+        <p class="section-subtitle">بعض أعمالي الحديثة</p>
+        <div class="projects-grid">
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=70" alt="لوحة تحكم متجر إلكتروني">
+                <div class="project-overlay">
+                    <h3>لوحة تحكم متجر إلكتروني</h3>
+                    <p>HTML، CSS، JavaScript</p>
+                    <a href="#" class="btn btn-primary">عرض المشروع</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=600&q=70" alt="تطبيق الطقس">
+                <div class="project-overlay">
+                    <h3>تطبيق الطقس</h3>
+                    <p>JavaScript، الربط مع API</p>
+                    <a href="#" class="btn btn-primary">عرض المشروع</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&q=70" alt="صفحة تعريفية لتطبيق جوال">
+                <div class="project-overlay">
+                    <h3>صفحة تعريفية لتطبيق جوال</h3>
+                    <p>HTML، CSS، Bootstrap</p>
+                    <a href="#" class="btn btn-primary">عرض المشروع</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تواصل معي -->
+    <section class="contact-section" id="contact">
+        <h2 class="section-title">تواصل معي</h2>
+        <p class="section-subtitle">لا تتردد في التواصل معي للتعاون أو لمجرد دردشة ودية</p>
+        <div class="contact-links">
+            <a href="mailto:aya.elnairab@example.com" class="btn btn-outline">البريد الإلكتروني</a>
+            <a href="https://github.com/" target="_blank" class="btn btn-outline">GitHub</a>
+            <a href="https://www.linkedin.com/" target="_blank" class="btn btn-outline">LinkedIn</a>
+            <a href="https://twitter.com/" target="_blank" class="btn btn-outline">Twitter</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>صُمّم بحركات CSS خالصة | جامعة الأقصى - تصميم وإدارة مواقع الإنترنت 1</p>
+    </footer>
+
+</body>
+</html>

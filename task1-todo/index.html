@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المهمة 01 - تطبيق قائمة المهام</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- رأس الصفحة -->
+  <header class="page-header">
+    <h1>المهمة 01 - تطبيق قائمة المهام</h1>
+    <p>الأسبوع 09 - التعامل مع شجرة المستند (DOM) والأحداث (Events)</p>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="container">
+    <h2 class="app-title">قائمة مهامي</h2>
+    
+    <!-- نموذج إضافة مهمة -->
+    <form id="todo-form" class="add-row">
+      <input type="text" id="todo-input" placeholder="اكتب مهمة جديدة" autocomplete="off">
+      <button type="submit" class="btn-add">إضافة</button>
+    </form>
+
+    <!-- أزرار التصفية -->
+    <div class="toolbar">
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">الكل</button>
+        <button class="filter-btn" data-filter="active">النشطة</button>
+        <button class="filter-btn" data-filter="completed">المكتملة</button>
+      </div>
+      <button id="clear-completed" class="btn-clear">حذف المكتملة</button>
+    </div>
+
+    <!-- قائمة المهام -->
+    <ul id="todo-list" class="todo-list"></ul>
+
+    <!-- حالة القائمة الفارغة -->
+    <div id="empty-state" class="empty-state">
+            <p>لا توجد مهام</p>
+    </div>
+
+    <!-- عدّاد المهام المتبقية -->
+    <p class="counter">المهام المتبقية: <span id="remaining-count">0</span></p>
+  </main>
+
+  <footer class="page-footer">
+    جامعة الأقصى - كلية الإدارة - تصميم وإدارة مواقع الإنترنت 1
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

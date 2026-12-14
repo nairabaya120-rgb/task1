@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A blog article about web development">
+    <title>My Tech Blog - Getting Started with HTML5</title>
+</head>
+<body>
+
+    <!-- TODO 1 & 2: PAGE HEADER WITH NAVIGATION -->
+    <header>
+        <h1>My Tech Blog</h1>
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Articles</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- TODO 3, 4 & 6: MAIN CONTENT WITH ARTICLE -->
+    <main>
+        <article>
+
+            <!-- TODO 3: Article header -->
+            <header>
+                <h2>Getting Started with HTML5</h2>
+                <p>By <strong>Aya Diab El-Nairab</strong> |
+                    <time datetime="2026-03-26">March 26, 2026</time></p>
+            </header>
+
+            <!-- TODO 3: Article body -->
+            <p>
+                HTML5 is the foundation of every modern website. It describes the structure
+                of a web page using elements such as headings, paragraphs, links, images and lists.
+                Learning HTML well is the first step for anyone who wants to become a web developer.
+            </p>
+
+            <h3>What Is Semantic HTML?</h3>
+            <p>
+                Semantic HTML means choosing elements that describe the <em>meaning</em> of the
+                content, not only how it looks. Instead of wrapping everything in
+                <code>&lt;div&gt;</code> elements, we use <code>&lt;header&gt;</code>,
+                <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>,
+                <code>&lt;aside&gt;</code> and <code>&lt;footer&gt;</code>.
+            </p>
+
+            <h3>Why Does It Matter?</h3>
+            <p>
+                Semantic elements help search engines understand your page, make the code easier
+                to read and maintain, and improve accessibility for people who use screen readers
+                to navigate the web.
+            </p>
+
+            <!-- TODO 4: Figure with image -->
+            <figure>
+                <img src="https://placehold.co/600x300?text=Semantic+HTML+Layout"
+                     alt="Diagram of a page layout with header, nav, main, aside and footer areas"
+                     width="600">
+                <figcaption>Figure 1: A typical page layout built with semantic HTML5 elements.</figcaption>
+            </figure>
+
+            <h3>Tips for Beginners</h3>
+            <p>
+                Start every page with a correct document structure, always add <code>alt</code>
+                text to images, and validate your code regularly using the W3C validator.
+            </p>
+
+            <!-- TODO 6: Embedded YouTube video -->
+            <h3>Video Tutorial</h3>
+            <iframe width="560" height="315"
+                    src="https://www.youtube.com/embed/qz0aGYrrlhU"
+                    title="HTML Tutorial for Beginners"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+
+        </article>
+    </main>
+
+    <!-- TODO 5: SIDEBAR -->
+    <aside>
+        <section>
+            <h3>Related Articles</h3>
+            <ul>
+                <li><a href="#">CSS Flexbox Guide</a></li>
+                <li><a href="#">JavaScript Basics</a></li>
+                <li><a href="#">Responsive Design</a></li>
+                <li><a href="#">Building Accessible Forms</a></li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>About the Author</h3>
+            <p>
+                Aya Diab El-Nairab is a student at Al-Aqsa University who writes simple,
+                practical tutorials about web development for beginners.
+            </p>
+        </section>
+    </aside>
+
+    <!-- TODO 7: PAGE FOOTER -->
+    <footer>
+        <address>
+            Contact: <a href="mailto:info@myblog.com">info@myblog.com</a>
+        </address>
+        <p>&copy; 2026 My Tech Blog. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

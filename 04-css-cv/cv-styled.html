@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السيرة الذاتية - آية دياب النيرب</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* TODO 1: تنسيق الصفحة والخط */
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #ffffff;
+            color: #222222;
+            line-height: 1.7;
+            margin: 0;
+            padding: 40px 15px;
+        }
+
+        /* TODO 6: ظل الحاوية */
+        .cv-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* TODO 2: رأس بخلفية متدرّجة */
+        .cv-header {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .cv-header h1 {
+            margin: 15px 0 5px;
+            color: #222222;
+        }
+
+        .cv-header .subtitle {
+            color: #2980b9;
+            font-weight: 600;
+        }
+
+        /* TODO 7: صورة دائرية */
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #2980b9;
+            box-shadow: 0 0 20px rgba(41, 128, 185, 0.4);
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 2px solid #d9d9d9;
+            padding-bottom: 8px;
+        }
+
+        section {
+            margin-bottom: 30px;
+        }
+
+        /* TODO 3: المهارات على شكل وسوم */
+        .skills-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .skills-list li {
+            display: inline-block;
+            background: #2980b9;
+            color: #ffffff;
+            font-weight: 600;
+            margin: 5px;
+            border-radius: 20px;
+            padding: 5px 15px;
+        }
+
+        /* TODO 4: جدول منسّق */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #d9d9d9;
+            padding: 12px;
+            text-align: right;
+        }
+
+        th {
+            background-color: #2980b9;
+            color: #ffffff;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #ffffff;
+        }
+
+        /* TODO 5: تنسيق الروابط */
+        a {
+            color: #2980b9;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: #81c784;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cv-container">
+
+        <!-- رأس السيرة الذاتية -->
+        <header class="cv-header">
+            <img class="profile-img" src="https://placehold.co/150x150?text=Photo" alt="الصورة الشخصية - آية دياب النيرب">
+            <h1>آية دياب النيرب</h1>
+            <p class="subtitle">مطوّرة ويب | طالبة في جامعة الأقصى</p>
+            <p>
+                البريد الإلكتروني: <a href="mailto:aya.elnairab@example.com">aya.elnairab@example.com</a> |
+                الجوال: <a href="tel:+970592271744" dir="ltr">059-2271744</a> |
+                <a href="https://github.com/" target="_blank">GitHub</a>
+            </p>
+            <p>تاريخ الميلاد: 20/02/1993 - غزة، فلسطين | العنوان: غزة - الصبرة - شارع المجمع الإسلامي</p>
+        </header>
+
+        <!-- نبذة عني -->
+        <section>
+            <h2>نبذة عني</h2>
+            <p>
+                طالبة شغوفة بتطوير الويب من مدينة غزة، أحب التعلّم وبناء مواقع حديثة. أدرس حاليًا في جامعة الأقصى،
+                وأركّز على تقنيات الواجهة الأمامية مثل HTML و CSS و JavaScript.
+            </p>
+        </section>
+
+        <!-- المهارات -->
+        <section>
+            <h2>المهارات</h2>
+            <ul class="skills-list">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+                <li>Git &amp; GitHub</li>
+                <li>التصميم المتجاوب</li>
+                <li>حل المشكلات</li>
+                <li>Bootstrap</li>
+                <li>VS Code</li>
+            </ul>
+        </section>
+
+        <!-- المؤهلات الدراسية -->
+        <section>
+            <h2>المؤهلات الدراسية</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>الدرجة العلمية</th>
+                        <th>المؤسسة</th>
+                        <th>السنة</th>
+                        <th>الحالة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>بكالوريوس إدارة الأعمال</td>
+                        <td>جامعة الأقصى</td>
+                        <td>2023 - حتى الآن</td>
+                        <td>قيد الدراسة</td>
+                    </tr>
+                    <tr>
+                        <td>شهادة الثانوية العامة</td>
+                        <td>المدرسة الثانوية</td>
+                        <td>2010 - 2011</td>
+                        <td>مكتملة</td>
+                    </tr>
+                    <tr>
+                        <td>دورات عبر الإنترنت</td>
+                        <td>freeCodeCamp / Coursera</td>
+                        <td>2024</td>
+                        <td>مكتملة</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- المشاريع -->
+        <section>
+            <h2>المشاريع</h2>
+            <ul>
+                <li><strong>معرض أعمال شخصي (Portfolio)</strong> - موقع شخصي متجاوب مبني باستخدام HTML و CSS</li>
+                <li><strong>تطبيق آلة حاسبة</strong> - آلة حاسبة بسيطة باستخدام JavaScript</li>
+                <li><strong>تطبيق الطقس</strong> - يجلب بيانات الطقس من واجهة برمجية (API)</li>
+            </ul>
+        </section>
+
+        <!-- تواصل معي -->
+        <section>
+            <h2>تواصل معي</h2>
+            <p>
+                <a href="mailto:aya.elnairab@example.com">راسلني عبر البريد</a> |
+                <a href="https://www.linkedin.com/" target="_blank">LinkedIn</a> |
+                <a href="https://github.com/" target="_blank">GitHub</a>
+            </p>
+        </section>
+
+    </div>
+
+</body>
+</html>

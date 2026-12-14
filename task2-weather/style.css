@@ -1,0 +1,161 @@
+/* المتغيرات العامة */
+:root {
+  --bg: #f2f2f2;
+  --header-bg: #ffffff;
+  --card: #ffffff;
+  --border: #d9d9d9;
+  --text: #222222;
+  --muted: #666666;
+  --accent: #e67e22;
+  --danger: #e74c3c;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Cairo', Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.hidden { display: none !important; }
+.muted { color: var(--muted); }
+
+/* رأس الصفحة */
+.page-header {
+  background: var(--header-bg);
+  border-bottom: 3px solid var(--accent);
+  padding: 22px 30px;
+}
+.page-header h1 { color: var(--accent); font-size: 1.4rem; }
+.page-header p  { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+
+/* الحاوية */
+.container {
+  flex: 1;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 36px 20px;
+}
+
+/* البحث */
+.search-row { display: flex; gap: 10px; }
+.search-row input {
+  flex: 1;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color .2s;
+}
+.search-row input:focus { border-color: var(--accent); }
+
+.btn-search {
+  background: var(--accent);
+  color: #f2f2f2;
+  border: none;
+  border-radius: 10px;
+  padding: 0 28px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: opacity .2s, transform .15s;
+}
+.btn-search:hover { opacity: .9; transform: translateY(-1px); }
+.btn-search:disabled { opacity: .5; cursor: wait; }
+
+/* عمليات البحث الأخيرة */
+.recent { margin-top: 18px; }
+.recent-head { display: flex; justify-content: space-between; align-items: center; }
+.recent-title { color: var(--muted); font-size: 0.8rem; }
+.btn-link {
+  background: none; border: none; color: var(--danger);
+  font-family: inherit; font-size: 0.8rem; cursor: pointer;
+}
+.recent-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chip {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all .2s;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+
+/* الحالة */
+.status {
+  margin-top: 28px;
+  padding: 16px;
+  border-radius: 10px;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.status.error { color: var(--danger); border-color: rgba(231, 76, 60, .4); background: rgba(231, 76, 60, .08); }
+.spinner {
+  display: inline-block; width: 18px; height: 18px;
+  border: 3px solid var(--border); border-top-color: var(--accent);
+  border-radius: 50%; animation: spin .8s linear infinite;
+  vertical-align: middle; margin-left: 8px;
+}
+
+/* بطاقة الطقس */
+.weather-card {
+  margin-top: 28px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 26px;
+  animation: fadeIn .35s ease;
+}
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.card-top h2 { font-size: 1.6rem; color: var(--accent); }
+.card-top p { font-size: 0.85rem; margin-top: 4px; }
+.weather-icon { font-size: 3.4rem; line-height: 1; }
+
+.temp-row { display: flex; align-items: baseline; gap: 16px; margin: 20px 0; flex-wrap: wrap; }
+.temperature { font-size: 3.6rem; font-weight: 700; direction: ltr; }
+.description { font-size: 1.1rem; color: var(--muted); }
+
+.details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.detail {
+  background: rgba(0, 0, 0, .03);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+}
+.detail .label { display: block; color: var(--muted); font-size: 0.8rem; margin-bottom: 6px; }
+.detail .value { font-weight: 700; font-size: 1.05rem; }
+
+/* التذييل */
+.page-footer {
+  background: #f2f2f2;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.8rem;
+  padding: 18px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 520px) {
+  .details { grid-template-columns: 1fr; }
+  .temperature { font-size: 2.8rem; }
+}

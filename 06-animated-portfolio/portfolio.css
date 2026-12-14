@@ -1,0 +1,345 @@
+/* جامعة الأقصى - تصميم وإدارة مواقع الإنترنت 1 - المهمة 1: معرض أعمال متحرك */
+
+/* TODO 1: متغيرات CSS داخل :root */
+:root {
+    --primary: #2980b9;
+    --bg-dark: #f2f2f2;
+    --bg-card: #ffffff;
+    --text: #222222;
+    --text-muted: #666666;
+    --radius: 12px;
+    --spacing: 20px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+/* TODO 2: شريط تنقل مع تأثيرات الانتقال */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 18px 8%;
+    background-color: rgba(255, 255, 255, 0.95);
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.nav-menu {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-link {
+    position: relative;
+    padding-bottom: 4px;
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    color: var(--primary);
+}
+
+.nav-link::after {
+    content: "";
+    display: block;
+    height: 2px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+}
+
+.nav-link:hover::after {
+    transform: scaleX(1);
+}
+
+/* TODO 3: القسم الرئيسي مع حركة ظهور تدريجي */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 var(--spacing);
+    background: #ffffff;
+}
+
+.hero-greeting {
+    color: var(--primary);
+    font-size: 1.2rem;
+    animation: fadeInUp 0.8s ease-out 0.1s both;
+}
+
+.hero-title {
+    font-size: 3.2rem;
+    color: #222222;
+    animation: fadeInUp 0.8s ease-out 0.3s both;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin-bottom: 15px;
+    animation: fadeInUp 0.8s ease-out 0.5s both;
+}
+
+.hero-text {
+    max-width: 600px;
+    margin-bottom: 30px;
+    animation: fadeInUp 0.8s ease-out 0.7s both;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeInUp 0.8s ease-out 0.9s both;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 26px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--bg-dark);
+}
+
+.btn-outline {
+    border: 2px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(41, 128, 185, 0.3);
+}
+
+.btn-outline:hover {
+    background-color: var(--primary);
+    color: var(--bg-dark);
+}
+
+/* عناوين الأقسام */
+section {
+    padding: 90px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    color: #222222;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 45px;
+}
+
+/* TODO 4: بطاقات المهارات مع تكبير عند التمرير */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing);
+}
+
+.skill-card {
+    background-color: var(--bg-card);
+    padding: 30px var(--spacing);
+    border-radius: var(--radius);
+    text-align: center;
+    border: 1px solid transparent;
+    transition: var(--transition);
+}
+
+.skill-card:hover {
+    transform: scale(1.05);
+    border-color: var(--primary);
+    box-shadow: 0 0 25px rgba(41, 128, 185, 0.35);
+}
+
+.skill-icon {
+    font-size: 2.3rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.skill-card h3 {
+    color: var(--primary);
+}
+
+/* TODO 5: بطاقات المشاريع مع طبقة فوق الصورة */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing);
+}
+
+.project-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    height: 260px;
+}
+
+.project-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover img {
+    transform: scale(1.1);
+}
+
+.project-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    padding: var(--spacing);
+    background-color: rgba(255, 255, 255, 0.85);
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.project-card:hover .project-overlay {
+    opacity: 1;
+}
+
+.project-overlay h3 {
+    color: #ffffff;
+}
+
+.project-overlay p {
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+/* TODO 6: حركات تظهر مع التمرير (CSS فقط) */
+/* حركة عند التحميل بتأخيرات متزايدة (تعمل في كل المتصفحات) */
+.skills-section {
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.projects-section {
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.contact-section {
+    animation: fadeInUp 0.8s ease-out 0.6s both;
+}
+
+/* في المتصفحات التي تدعم animation-timeline: تظهر الأقسام فعليًا أثناء التمرير */
+@supports (animation-timeline: view()) {
+    .skills-section,
+    .projects-section,
+    .contact-section,
+    .skill-card,
+    .project-card {
+        animation: fadeInUp linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+    }
+}
+
+/* تواصل معي */
+.contact-section {
+    text-align: center;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.footer {
+    text-align: center;
+    padding: 25px;
+    background-color: #f2f2f2;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* احترام إعداد تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero-title {
+        font-size: 2.3rem;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+}

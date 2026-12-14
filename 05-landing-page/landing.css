@@ -1,0 +1,268 @@
+/* جامعة الأقصى - تصميم وإدارة مواقع الإنترنت 1 - المهمة 1: صفحة هبوط (Flexbox + CSS Grid) */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: #f2f2f2;
+    color: #222222;
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+/* TODO 1: شريط تنقل ثابت باستخدام Flexbox - (RTL: الشعار يمينًا والروابط يسارًا) */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 18px 8%;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-bottom: 1px solid #ffffff;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2980b9;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #2980b9;
+}
+
+/* TODO 2: القسم الرئيسي (Hero) */
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+    padding: 0 20px;
+    background: #ffffff;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    color: #222222;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.btn-primary {
+    background-color: #2980b9;
+    color: #f2f2f2;
+}
+
+.btn-outline {
+    border: 2px solid #2980b9;
+    color: #2980b9;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+/* عناوين الأقسام */
+.section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    color: #222222;
+}
+
+.section-subtitle {
+    text-align: center;
+    margin-bottom: 45px;
+    color: #666666;
+}
+
+/* TODO 3: قسم المميزات (شبكة من 3 أعمدة) */
+.features {
+    padding: 90px 8%;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    background-color: #ffffff;
+    padding: 35px 25px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #ffffff;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    border-color: #2980b9;
+}
+
+.feature-card .icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    color: #2980b9;
+    margin-bottom: 10px;
+}
+
+/* TODO 4: آراء العملاء (صف Flexbox) */
+.testimonials {
+    padding: 90px 8%;
+    background-color: #ffffff;
+}
+
+.testimonials .section-title {
+    margin-bottom: 45px;
+}
+
+.testimonials-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.testimonial-card {
+    flex: 1 1 280px;
+    max-width: 360px;
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    border-right: 4px solid #2980b9;
+}
+
+.quote {
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+.author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.author img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.author span {
+    display: block;
+    font-size: 0.85rem;
+    color: #666666;
+}
+
+/* TODO 5: التذييل (شبكة من 3 أعمدة) */
+.footer {
+    padding: 60px 8% 25px;
+    background-color: #f2f2f2;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 35px;
+}
+
+.footer-col h4 {
+    color: #2980b9;
+    margin-bottom: 15px;
+}
+
+.footer-col li {
+    margin-bottom: 8px;
+}
+
+.footer-col a:hover {
+    color: #2980b9;
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #ffffff;
+    color: #666666;
+    font-size: 0.9rem;
+}
+
+/* تجاوب بسيط للشاشات الصغيرة */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .features-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,179 @@
+/* المتغيرات العامة */
+:root {
+  --bg: #f2f2f2;
+  --header-bg: #ffffff;
+  --card: #ffffff;
+  --border: #d9d9d9;
+  --text: #222222;
+  --muted: #666666;
+  --accent: #e67e22;
+  --danger: #e74c3c;
+  --success: #27ae60;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Cairo', Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* رأس الصفحة */
+.page-header {
+  background: var(--header-bg);
+  border-bottom: 3px solid var(--accent);
+  padding: 22px 30px;
+}
+.page-header h1 { color: var(--accent); font-size: 1.4rem; }
+.page-header p  { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+
+/* الحاوية */
+.container {
+  flex: 1;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.app-title { text-align: center; color: var(--accent); font-size: 2rem; }
+.app-subtitle { text-align: center; color: var(--muted); font-size: 0.85rem; margin: 6px 0 30px; }
+
+/* سطر الإضافة */
+.add-row { display: flex; gap: 10px; }
+.add-row input {
+  flex: 1;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color .2s;
+}
+.add-row input:focus { border-color: var(--accent); }
+.add-row input.error { border-color: var(--danger); animation: shake .3s; }
+
+.btn-add {
+  background: var(--accent);
+  color: #f2f2f2;
+  border: none;
+  border-radius: 10px;
+  padding: 0 26px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform .15s, opacity .2s;
+}
+.btn-add:hover { opacity: .9; transform: translateY(-1px); }
+
+/* شريط الأدوات */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 18px 0 24px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.filters { display: flex; gap: 8px; }
+
+.filter-btn {
+  background: var(--card);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all .2s;
+}
+.filter-btn:hover { color: var(--text); }
+.filter-btn.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: rgba(255, 193, 7, .1);
+}
+
+.btn-clear {
+  background: rgba(231, 76, 60, .1);
+  color: var(--danger);
+  border: 1px solid rgba(231, 76, 60, .35);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.btn-clear:hover { background: rgba(231, 76, 60, .2); }
+
+/* قائمة المهام */
+.todo-list { list-style: none; }
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  animation: fadeIn .25s ease;
+}
+.todo-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.todo-text { flex: 1; word-break: break-word; cursor: pointer; }
+.todo-item.completed .todo-text { text-decoration: line-through; color: var(--muted); }
+
+.btn-delete {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.btn-delete:hover { color: var(--danger); background: rgba(231, 76, 60, .12); }
+
+/* الحالة الفارغة */
+.empty-state { text-align: center; color: var(--muted); padding: 40px 0 20px; }
+.empty-icon { font-size: 2.2rem; display: block; margin-bottom: 10px; }
+.empty-state.hidden { display: none; }
+
+/* العدّاد */
+.counter { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 20px; }
+.counter span { color: var(--accent); font-weight: 700; }
+
+/* التذييل */
+.page-footer {
+  background: #f2f2f2;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.8rem;
+  padding: 18px;
+}
+
+/* الحركات */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes shake  { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+/* الشاشات الصغيرة */
+@media (max-width: 480px) {
+  .toolbar { flex-direction: column; align-items: stretch; }
+  .filters { justify-content: center; }
+}

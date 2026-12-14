@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المهمة 01 - تطبيق الطقس</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- رأس الصفحة -->
+  <header class="page-header">
+    <h1>المهمة 01 - تطبيق الطقس</h1>
+    <p>الأسبوع 10 - واجهة Fetch API والتخزين المحلي (localStorage)</p>
+  </header>
+
+  <main class="container">
+    <!-- نموذج البحث -->
+    <form id="search-form" class="search-row">
+      <input type="text" id="city-input" placeholder="اسم المدينة" autocomplete="off">
+      <button type="submit" class="btn-search">بحث</button>
+    </form>
+
+    <!-- عمليات البحث الأخيرة (من localStorage) -->
+    <div class="recent">
+      <div class="recent-head">
+        <span class="recent-title">عمليات البحث الأخيرة</span>
+        <button id="clear-history" class="btn-link hidden">مسح السجل</button>
+      </div>
+      <div id="recent-list" class="recent-list"></div>
+    </div>
+
+    <!-- منطقة الحالة: تحميل / خطأ -->
+    <div id="status" class="status hidden"></div>
+
+    <!-- بطاقة الطقس -->
+    <section id="weather-card" class="weather-card hidden">
+      <div class="card-top">
+        <div>
+          <h2 id="city-name">-</h2>
+          <p id="local-time" class="muted">-</p>
+        </div>
+        <div id="weather-icon" class="weather-icon"></div>
+      </div>
+
+      <div class="temp-row">
+        <span id="temperature" class="temperature">--</span>
+        <span id="description" class="description">-</span>
+      </div>
+
+      <div class="details">
+        <div class="detail">
+          <span class="label">الإحساس الحراري</span>
+          <span id="feels-like" class="value">--</span>
+        </div>
+        <div class="detail">
+          <span class="label">الرطوبة</span>
+          <span id="humidity" class="value">--</span>
+        </div>
+        <div class="detail">
+          <span class="label">سرعة الرياح</span>
+          <span id="wind" class="value">--</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    جامعة الأقصى - تصميم وإدارة مواقع الإنترنت 1
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
